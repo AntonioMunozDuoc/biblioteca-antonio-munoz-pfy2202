@@ -63,7 +63,7 @@ Se usa `HashRouter` para que las rutas funcionen en GitHub Pages.
 | 4. Pruebas unitarias > 70% | Jest con `jest.config.cjs` y `jest.setup.js`; 41 pruebas en `src/__tests__/` con cobertura 100% (umbral configurado en 70%). |
 | 5. Pruebas E2E > 50% | Cypress con 6 pruebas en `cypress/e2e/biblioteca.cy.js`; la cobertura del código se mide con `@cypress/code-coverage` y `vite-plugin-istanbul`. |
 | 6. Componente frontend según el caso | Páginas y componentes descritos en "Requerimientos del caso". |
-| 7. Video | Ver enlace de Kaltura; guion en `docs/GUION_VIDEO.md`. |
+| 7. Video | Ver enlace de Kaltura|
 | 8. GitHub | Repositorio público con este README, estructura clara y las instrucciones de ejecución. |
 | Linting | ESLint 9 con reglas propias en `eslint.config.js`; `npm run lint` sin errores ni advertencias. |
 
@@ -139,17 +139,3 @@ npm run deploy         # compila y publica la carpeta dist/ en la rama gh-pages
 ```
 
 Después, en GitHub: Settings > Pages > Source: rama `gh-pages`, carpeta `/ (root)`.
-
-## Evidencia
-
-### Cobertura de pruebas unitarias (Jest)
-
-![Cobertura Jest](docs/cobertura.png)
-
-### Pruebas E2E (Cypress)
-
-![Pruebas E2E Cypress](docs/cypress.png)
-
-### Cobertura E2E
-
-![Cobertura E2E](docs/cobertura-e2e.png)
