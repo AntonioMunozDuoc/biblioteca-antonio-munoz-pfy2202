@@ -1,0 +1,132 @@
+// Datos de la biblioteca "Lecturas para Todos" (backend mock).
+// Cada libro se declara como [título, autor, género, copias totales]; el ISBN es ficticio.
+const CATALOGO = [
+  // Novela (12 libros: supera el máximo de 10 por género)
+  ["Cien años de soledad", "Gabriel García Márquez", "Novela", 3],
+  ["La casa de los espíritus", "Isabel Allende", "Novela", 2],
+  ["Los detectives salvajes", "Roberto Bolaño", "Novela", 1],
+  ["Pedro Páramo", "Juan Rulfo", "Novela", 2],
+  ["Rayuela", "Julio Cortázar", "Novela", 1],
+  ["La sombra del viento", "Carlos Ruiz Zafón", "Novela", 3],
+  ["Crimen y castigo", "Fiódor Dostoievski", "Novela", 2],
+  ["Orgullo y prejuicio", "Jane Austen", "Novela", 2],
+  ["El túnel", "Ernesto Sábato", "Novela", 1],
+  ["La amortajada", "María Luisa Bombal", "Novela", 1],
+  ["Hijo de ladrón", "Manuel Rojas", "Novela", 2],
+  ["El amor en los tiempos del cólera", "Gabriel García Márquez", "Novela", 2],
+  // Ciencia ficción (10 libros)
+  ["Dune", "Frank Herbert", "Ciencia ficción", 3],
+  ["Fundación", "Isaac Asimov", "Ciencia ficción", 2],
+  ["1984", "George Orwell", "Ciencia ficción", 3],
+  ["Fahrenheit 451", "Ray Bradbury", "Ciencia ficción", 2],
+  ["Un mundo feliz", "Aldous Huxley", "Ciencia ficción", 2],
+  ["Neuromante", "William Gibson", "Ciencia ficción", 1],
+  ["Solaris", "Stanisław Lem", "Ciencia ficción", 1],
+  ["La mano izquierda de la oscuridad", "Ursula K. Le Guin", "Ciencia ficción", 1],
+  ["Ubik", "Philip K. Dick", "Ciencia ficción", 1],
+  ["El problema de los tres cuerpos", "Liu Cixin", "Ciencia ficción", 2],
+  // Misterio (9 libros)
+  ["Asesinato en el Orient Express", "Agatha Christie", "Misterio", 2],
+  ["Diez negritos", "Agatha Christie", "Misterio", 2],
+  ["El nombre de la rosa", "Umberto Eco", "Misterio", 1],
+  ["El sabueso de los Baskerville", "Arthur Conan Doyle", "Misterio", 2],
+  ["Los hombres que no amaban a las mujeres", "Stieg Larsson", "Misterio", 2],
+  ["El halcón maltés", "Dashiell Hammett", "Misterio", 1],
+  ["Rebeca", "Daphne du Maurier", "Misterio", 1],
+  ["Perdida", "Gillian Flynn", "Misterio", 2],
+  ["El silencio de los corderos", "Thomas Harris", "Misterio", 1],
+  // Historia (8 libros)
+  ["Sapiens", "Yuval Noah Harari", "Historia", 3],
+  ["Armas, gérmenes y acero", "Jared Diamond", "Historia", 1],
+  ["SPQR", "Mary Beard", "Historia", 1],
+  ["Historia contemporánea de Chile", "Gabriel Salazar y Julio Pinto", "Historia", 2],
+  ["Las venas abiertas de América Latina", "Eduardo Galeano", "Historia", 2],
+  ["El queso y los gusanos", "Carlo Ginzburg", "Historia", 1],
+  ["Los orígenes del totalitarismo", "Hannah Arendt", "Historia", 1],
+  ["El mundo de ayer", "Stefan Zweig", "Historia", 1],
+  // Fantasía (11 libros: también supera el máximo de 10)
+  ["El hobbit", "J. R. R. Tolkien", "Fantasía", 3],
+  ["El señor de los anillos", "J. R. R. Tolkien", "Fantasía", 3],
+  ["Juego de tronos", "George R. R. Martin", "Fantasía", 2],
+  ["El nombre del viento", "Patrick Rothfuss", "Fantasía", 2],
+  ["Harry Potter y la piedra filosofal", "J. K. Rowling", "Fantasía", 4],
+  ["Las crónicas de Narnia", "C. S. Lewis", "Fantasía", 2],
+  ["Mistborn: el imperio final", "Brandon Sanderson", "Fantasía", 1],
+  ["Un mago de Terramar", "Ursula K. Le Guin", "Fantasía", 1],
+  ["American Gods", "Neil Gaiman", "Fantasía", 1],
+  ["La historia interminable", "Michael Ende", "Fantasía", 2],
+  ["Eragon", "Christopher Paolini", "Fantasía", 1],
+];
+
+// ISBN-13 ficticio y estable a partir del número del libro.
+const isbn = (n) => `978-956-${1000 + n * 13}-${n % 10}-${(n * 3) % 10}`;
+
+export const libros = CATALOGO.map(([titulo, autor, genero, copiasTotales], i) => ({
+  id: String(i + 1),
+  titulo,
+  autor,
+  isbn: isbn(i + 1),
+  genero,
+  copiasTotales,
+}));
+
+export const usuarios = [
+  ["Camila Rojas", "camila.rojas@correo.cl"],
+  ["Matías Fuentes", "matias.fuentes@correo.cl"],
+  ["Javiera Soto", "javiera.soto@correo.cl"],
+  ["Sebastián Muñoz", "sebastian.munoz@correo.cl"],
+  ["Valentina Araya", "valentina.araya@correo.cl"],
+  ["Diego Contreras", "diego.contreras@correo.cl"],
+  ["Francisca Pizarro", "francisca.pizarro@correo.cl"],
+  ["Nicolás Vera", "nicolas.vera@correo.cl"],
+  ["Constanza Núñez", "constanza.nunez@correo.cl"],
+  ["Felipe Orellana", "felipe.orellana@correo.cl"],
+  ["Catalina Bravo", "catalina.bravo@correo.cl"],
+  ["Joaquín Espinoza", "joaquin.espinoza@correo.cl"],
+  ["Ignacio Sepúlveda", "ignacio.sepulveda@correo.cl"], // Sin préstamos.
+].map(([nombre, email], i) => ({ id: String(i + 1), nombre, email }));
+
+// Cada préstamo: [usuario, libro, fecha de préstamo, fecha de devolución, estado].
+// En los activos la fecha de devolución es la fecha límite; en los devueltos, el día en que se devolvió.
+export const prestamos = [
+  ["1", "1", "2026-12-01", "2026-12-22", "activo"],
+  ["1", "13", "2026-12-05", "2026-12-26", "activo"],
+  ["1", "40", "2026-10-10", "2026-10-22", "devuelto"],
+  ["2", "1", "2026-12-03", "2026-12-24", "activo"],
+  ["2", "15", "2026-11-20", "2026-12-10", "devuelto"],
+  ["2", "7", "2026-12-14", "2027-01-04", "activo"],
+  ["3", "3", "2026-12-08", "2026-12-29", "activo"],
+  ["3", "44", "2026-12-10", "2026-12-31", "activo"],
+  ["4", "44", "2026-12-12", "2027-01-02", "activo"],
+  ["4", "32", "2026-12-02", "2026-12-23", "activo"],
+  ["4", "23", "2026-11-05", "2026-11-24", "devuelto"],
+  ["5", "5", "2026-12-06", "2026-12-27", "activo"],
+  ["5", "18", "2026-12-09", "2026-12-30", "activo"],
+  ["5", "47", "2026-12-16", "2027-01-06", "activo"],
+  ["6", "25", "2026-12-11", "2027-01-01", "activo"],
+  ["6", "41", "2026-12-01", "2026-12-22", "activo"],
+  ["6", "50", "2026-12-16", "2027-01-06", "activo"],
+  ["7", "41", "2026-12-04", "2026-12-25", "activo"],
+  ["7", "9", "2026-11-15", "2026-12-05", "devuelto"],
+  ["7", "40", "2026-12-15", "2027-01-05", "activo"],
+  ["8", "42", "2026-12-07", "2026-12-28", "activo"],
+  ["8", "34", "2026-12-01", "2026-12-22", "activo"],
+  ["9", "42", "2026-12-10", "2027-01-02", "activo"],
+  ["9", "19", "2026-12-13", "2027-01-03", "activo"],
+  ["9", "12", "2026-11-01", "2026-11-22", "devuelto"],
+  ["10", "33", "2026-12-02", "2026-12-23", "activo"],
+  ["10", "36", "2026-11-10", "2026-11-30", "devuelto"],
+  ["10", "10", "2026-12-17", "2027-01-07", "activo"],
+  ["11", "13", "2026-12-14", "2027-01-04", "activo"],
+  ["11", "26", "2026-12-15", "2027-01-05", "activo"],
+  ["12", "6", "2026-12-09", "2026-12-30", "activo"],
+  ["12", "22", "2026-12-12", "2027-01-02", "activo"],
+  ["12", "46", "2026-12-03", "2026-12-24", "activo"],
+].map(([usuarioId, libroId, fechaPrestamo, fechaDevolucion, estado], i) => ({
+  id: `P${String(i + 1).padStart(2, "0")}`,
+  usuarioId,
+  libroId,
+  fechaPrestamo,
+  fechaDevolucion,
+  estado,
+}));
