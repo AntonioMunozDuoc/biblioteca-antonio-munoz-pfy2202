@@ -1,5 +1,5 @@
 import { defineConfig } from "cypress";
-import codeCoverageTask from "@cypress/code-coverage/task.js";
+import codeCoverageTask from "@cypress/code-coverage/task";
 
 // Las pruebas E2E corren contra la app levantada con `npm run dev` (MSW responde en el navegador).
 // @cypress/code-coverage recoge la cobertura que genera vite-plugin-istanbul (ver vite.config.js).

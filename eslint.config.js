@@ -4,7 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 
 export default [
-  { ignores: ["dist", "coverage", "coverage-e2e", ".nyc_output", "public", "node_modules"] },
+  { ignores: ["dist", "coverage", "coverage-e2e", ".nyc_output", "public", "node_modules", ".github"] },
   { settings: { react: { version: "18.3" } } },
   js.configs.recommended,
   react.configs.flat.recommended,
