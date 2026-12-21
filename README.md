@@ -11,7 +11,7 @@ Aplicación para que la administración de la biblioteca "Lecturas para Todos" v
 
 - **Repositorio:** https://github.com/AntonioMunozDuoc/biblioteca-antonio-munoz-pfy2202
 - **Sitio publicado (GitHub Pages):** https://antoniomunozduoc.github.io/biblioteca-antonio-munoz-pfy2202/
-- **Video (Kaltura):** _pegar aquí el enlace del video_
+- **Video (Kaltura):** https://duoc-blackboardultrapilot1.kaf.kaltura.com/media/t/1_nj5tprq3
 
 ## Requerimientos del caso
 
